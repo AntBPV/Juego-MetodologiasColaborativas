@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tres en Raya</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="game-wrap">
+
+    <header class="game-header">
+      <h1 class="game-title">Tres en Raya</h1>
+      <div class="turn-display" id="turnDisplay">
+        Turno de <span class="turn-symbol" id="turnSymbol">X</span>
+      </div>
+    </header>
+
+    <!-- Marcador -->
+    <section class="scoreboard" aria-label="Marcador">
+      <div class="score-card">
+        <div class="score-label" id="labelX">Jugador X</div>
+        <div class="score-value score-x" id="scoreX">0</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Empates</div>
+        <div class="score-value score-draw" id="scoreDraw">0</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label" id="labelO">Jugador O</div>
+        <div class="score-value score-o" id="scoreO">0</div>
+      </div>
+    </section>
+
+    <!-- Selector de modo -->
+    <div class="mode-toggle" role="group" aria-label="Modo de juego">
+      <button class="mode-btn active" id="btn2p" onclick="setMode('2p')">2 Jugadores</button>
+      <button class="mode-btn" id="btnAI" onclick="setMode('ai')">vs IA</button>
+    </div>
+
+    <!-- Tablero -->
+    <main class="board" id="board" aria-label="Tablero de juego">
+      <!-- Las 9 celdas se generan desde JS -->
+    </main>
+
+    <!-- Barra de estado -->
+    <footer class="status-bar">
+      <span class="status-msg" id="statusMsg" aria-live="polite"></span>
+      <button class="btn btn-new-game" id="btnNew" onclick="newGame()">Nueva partida</button>
+      <button class="btn btn-reset" onclick="resetScores()">Reiniciar marcador</button>
+    </footer>
+
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>

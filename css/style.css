@@ -1,0 +1,284 @@
+/* =============================================
+   Tres en Raya — Estilos principales
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500&display=swap');
+
+/* ---------- Reset y base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-x:        #D85A30;
+  --color-o:        #185FA5;
+  --color-bg:       #f5f4f0;
+  --color-surface:  #ffffff;
+  --color-card:     #eeece8;
+  --color-border:   rgba(0, 0, 0, 0.12);
+  --color-border-strong: rgba(0, 0, 0, 0.25);
+  --color-text:     #1a1a1a;
+  --color-muted:    #777770;
+  --radius-md:      8px;
+  --radius-lg:      14px;
+  --shadow-sm:      0 1px 3px rgba(0,0,0,0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg:       #18181a;
+    --color-surface:  #242426;
+    --color-card:     #2e2e30;
+    --color-border:   rgba(255,255,255,0.10);
+    --color-border-strong: rgba(255,255,255,0.22);
+    --color-text:     #f0efe9;
+    --color-muted:    #999992;
+    --shadow-sm:      0 1px 3px rgba(0,0,0,0.35);
+  }
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+/* ---------- Contenedor principal ---------- */
+.game-wrap {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ---------- Cabecera ---------- */
+.game-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.game-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  letter-spacing: 5px;
+  line-height: 1;
+  color: var(--color-text);
+  margin-bottom: 6px;
+}
+
+.turn-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color-muted);
+  height: 26px;
+}
+
+.turn-symbol {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  transition: color 0.2s;
+}
+
+.turn-x { color: var(--color-x); }
+.turn-o { color: var(--color-o); }
+
+/* ---------- Marcador ---------- */
+.scoreboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 1.25rem;
+}
+
+.score-card {
+  background: var(--color-card);
+  border-radius: var(--radius-md);
+  padding: 10px 8px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.score-label {
+  font-size: 11px;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.score-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.score-x    { color: var(--color-x); }
+.score-o    { color: var(--color-o); }
+.score-draw { color: var(--color-muted); }
+
+/* ---------- Selector de modo ---------- */
+.mode-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 1.25rem;
+}
+
+.mode-btn {
+  background: transparent;
+  border: 0.5px solid var(--color-border-strong);
+  border-radius: 20px;
+  padding: 5px 16px;
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.mode-btn:hover:not(.active) {
+  background: var(--color-card);
+  color: var(--color-text);
+}
+
+.mode-btn.active {
+  background: var(--color-card);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* ---------- Tablero ---------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- Celdas ---------- */
+.cell {
+  aspect-ratio: 1;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 0.5px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s, border-color 0.15s;
+  box-shadow: var(--shadow-sm);
+}
+
+.cell:hover:not(.taken) {
+  background: var(--color-card);
+  border-color: var(--color-border-strong);
+  transform: scale(1.04);
+}
+
+.cell:active:not(.taken) {
+  transform: scale(0.96);
+}
+
+.cell.taken {
+  cursor: default;
+}
+
+.cell.winner-cell {
+  background: var(--color-card);
+  border-color: var(--color-border-strong);
+}
+
+/* Ícono SVG dentro de la celda */
+.cell svg {
+  width: 50%;
+  height: 50%;
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.cell.filled svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cell.winner-cell svg {
+  transform: scale(1.2);
+}
+
+.x-line {
+  stroke: var(--color-x);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.o-circle {
+  stroke: var(--color-o);
+  stroke-width: 7;
+  stroke-linecap: round;
+  fill: none;
+}
+
+/* ---------- Barra de estado ---------- */
+.status-bar {
+  min-height: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.status-msg {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  background: transparent;
+  border: 0.5px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 8px 18px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn:hover {
+  background: var(--color-card);
+  color: var(--color-text);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-new-game {
+  font-weight: 500;
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+  display: none; /* se muestra solo al terminar la partida */
+}
+
+.btn-new-game.visible {
+  display: inline-block;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 380px) {
+  .game-title { font-size: 42px; }
+  .score-value { font-size: 26px; }
+}
